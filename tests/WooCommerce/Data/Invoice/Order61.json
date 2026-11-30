@@ -59,7 +59,6 @@
                     "meta-vatrate-max": 21.05380728750376,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 12.396694,
                     "meta-did-recalculate": true
                 },
@@ -86,7 +85,6 @@
                     "meta-vatrate-max": 21.044834805070405,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 14.876033,
                     "meta-did-recalculate": true
                 },
@@ -106,7 +104,7 @@
                     "meta-unitprice-precision": 0.01,
                     "unitpriceinc": 6.05,
                     "meta-unitpriceinc-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']",
+                    "meta-fields-calculated": "['unitpriceinc']",
                     "meta-recalculate-price": "unitprice",
                     "meta-vatrate-min": 20.866804781131197,
                     "meta-vatrate-max": 21.133489104993703,

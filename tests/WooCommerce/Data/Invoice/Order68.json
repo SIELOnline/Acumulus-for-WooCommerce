@@ -59,7 +59,6 @@
                     "meta-vatrate-max": 21.029878307167436,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 13.0991735,
                     "meta-did-recalculate": true
                 },
@@ -86,7 +85,6 @@
                     "meta-vatrate-max": 21.036433030338205,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 10.7438015,
                     "meta-did-recalculate": true
                 },
@@ -106,7 +104,7 @@
                     "meta-unitprice-precision": 0.01,
                     "unitpriceinc": 6.05,
                     "meta-unitpriceinc-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']",
+                    "meta-fields-calculated": "['unitpriceinc']",
                     "meta-recalculate-price": "unitprice",
                     "meta-vatrate-min": 20.866804781131197,
                     "meta-vatrate-max": 21.133489104993703,
@@ -128,7 +126,7 @@
                     "meta-id": 66,
                     "meta-unitprice-precision": 0.01,
                     "meta-vatamount-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']"
+                    "meta-fields-calculated": "['unitpriceinc']"
                 },
                 {
                     "itemnumber": "min5",
@@ -143,7 +141,7 @@
                     "meta-id": 65,
                     "meta-unitprice-precision": 0.01,
                     "meta-vatamount-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']"
+                    "meta-fields-calculated": "['unitpriceinc']"
                 }
             ],
             "meta-source-type": "Order",

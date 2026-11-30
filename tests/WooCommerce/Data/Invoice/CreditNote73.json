@@ -61,7 +61,6 @@
                     "meta-vatrate-max": 21.018151801823837,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 45.000083000000004,
                     "meta-did-recalculate": true
                 },
@@ -87,7 +86,6 @@
                     "meta-vatrate-max": 21.018151801823837,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 45.000083000000004,
                     "meta-did-recalculate": true
                 },
@@ -113,7 +111,6 @@
                     "meta-vatrate-max": 21.01815786842198,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-recalculate-old-price": 17.996033,
                     "meta-did-recalculate": true
                 }
@@ -135,6 +132,7 @@
             "meta-shop-invoice-date": "2023-08-17",
             "meta-currency": "{'currency':'EUR','rate':1.0,'doConvert':false}",
             "meta-totals": "{'amountEx':-89.26,'amountInc':-108.0,'amountVat':-18.74,'calculated':['amountEx']}",
+            "meta-shop-order-id": 62,
             "meta-product-prices-include-vat": true,
             "meta-add-emailaspdf-section": true,
             "meta-lines-amount": -89.25619900000001,

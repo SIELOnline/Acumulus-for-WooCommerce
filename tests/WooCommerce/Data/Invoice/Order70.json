@@ -139,7 +139,7 @@
                     "meta-unitprice-precision": 0.01,
                     "unitpriceinc": 12.0,
                     "meta-unitpriceinc-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']",
+                    "meta-fields-calculated": "['unitpriceinc']",
                     "meta-recalculate-price": "unitprice",
                     "meta-vatrate-min": 19.93391641205696,
                     "meta-vatrate-max": 20.066156452205163,
@@ -162,7 +162,7 @@
                     "meta-id": 66,
                     "meta-unitprice-precision": 0.01,
                     "meta-vatamount-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']",
+                    "meta-fields-calculated": "['unitpriceinc']",
                     "meta-vattypes-possible": "[6]"
                 }
             ],

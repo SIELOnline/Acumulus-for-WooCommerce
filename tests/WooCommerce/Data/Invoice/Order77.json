@@ -59,7 +59,6 @@
                     "meta-vatrate-max": 21.020220477003477,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 32.975207,
                     "meta-did-recalculate": true
@@ -87,7 +86,6 @@
                     "meta-vatrate-max": 21.042476416943934,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 15.702479,
                     "meta-did-recalculate": true
@@ -115,7 +113,6 @@
                     "meta-vatrate-max": 21.018871895197147,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 35.330579,
                     "meta-did-recalculate": true
@@ -136,7 +133,7 @@
                     "meta-unitprice-precision": 0.01,
                     "unitpriceinc": 6.05,
                     "meta-unitpriceinc-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']",
+                    "meta-fields-calculated": "['unitpriceinc']",
                     "meta-recalculate-price": "unitprice",
                     "meta-vatrate-min": 20.866804781131197,
                     "meta-vatrate-max": 21.133489104993703,
@@ -158,7 +155,7 @@
                     "meta-id": 66,
                     "meta-unitprice-precision": 0.01,
                     "meta-vatamount-precision": 0.01,
-                    "meta-fields-calculated": "['unitpriceinc','vatrate']"
+                    "meta-fields-calculated": "['unitpriceinc']"
                 }
             ],
             "meta-source-type": "Order",
