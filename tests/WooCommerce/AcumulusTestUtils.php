@@ -40,22 +40,22 @@ trait AcumulusTestUtils
      * request, and we use that to switch to tables containing our known set of testdata
      * (just before each test and just before loading a plugin).
      */
-    public function changePrefix(): void
+    public function safePrefix(): void
     {
         /** @var wpdb $wpdb */
         global $wpdb;
-        $this->old = $wpdb->set_prefix('wp_');
+        $wpdb->set_prefix('wptests_');
     }
 
     /**
      * Resets the table prefix changed in {@see changePrefix()}, so that the WP test
      * utilities will clear the tables that do not contain our realistic test data.
      */
-    public function resetPrefix(): void
+    public function runningPrefix(): void
     {
         /** @var wpdb $wpdb */
         global $wpdb;
-        $wpdb->set_prefix($this->old);
+        $wpdb->set_prefix('wp_');
     }
 
     /**

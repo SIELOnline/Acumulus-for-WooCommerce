@@ -6,8 +6,6 @@
 declare(strict_types=1);
 
 /**
- * @noinspection GrazieInspection
- *
  * Bootstrap file for our PHPUnit tests.
  * - define some locations needed by the WP test framework.
  * - include includes/functions.php
@@ -34,7 +32,7 @@ declare(strict_types=1);
  *
  * 3 The following environment variables or constants:
  *   We define them in this script, instead of relying on, e.g, the phpunit
- *   startup settings we can define in PHPStorm.
+ *   startup settings we can define in PhpStorm.
  *   - WP_TESTS_INSTALLATION={path to WP installation};
  *     (We can use different WP core installs, e.g. to test different versions,
  *     for now we stick to the version our plugin is installed into).
@@ -48,6 +46,8 @@ declare(strict_types=1);
  *   mklink /J ^
  *   C:\Projecten\Acumulus\WooCommerce\www\wp-content\plugins\acumulus\tests\wordpress-develop\tests\phpunit\data\languages\plugins ^
  *   C:\Projecten\Acumulus\WooCommerce\www\wp-content\languages\plugins
+ *
+ * @noinspection GrazieInspection
  */
 
 require_once __DIR__ . '/../vendor/autoload.php';

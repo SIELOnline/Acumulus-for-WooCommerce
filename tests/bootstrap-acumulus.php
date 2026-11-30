@@ -26,7 +26,7 @@ class AcumulusTestsBootstrap
     public string $languages_dir;
 
     /**
-     * Setup the unit testing environment.
+     * Set up the unit testing environment.
      *
      * @noinspection SpellCheckingInspection
      */
@@ -61,8 +61,10 @@ class AcumulusTestsBootstrap
         tests_add_filter('woocommerce_should_load_paypal_standard', '__return_true');
 
         // Load WooCommerce and Acumulus.
-        tests_add_filter('muplugins_loaded', [$this, 'load_wc']);
-        tests_add_filter('muplugins_loaded', [$this, 'load_acumulus']);
+        tests_add_filter('muplugins_loaded', $this->load_wc(...));
+        tests_add_filter('muplugins_loaded', $this->load_acumulus(...));
+        // Switch to a safe db prefix just before WP's bootstrap.php calls _delete_all_tables().
+        tests_add_filter('wp_loaded', $this->safePrefix(...), 11);
 
         /*
          * Load PHPUnit Polyfills for the WP testing suite.
@@ -76,17 +78,9 @@ class AcumulusTestsBootstrap
             echo 'Not reinstalling, running on current install.' . PHP_EOL;
         }
 
-        /**
-         * The bootstrap.php we include here calls {@see _delete_al_posts()}. So we
-         * bootstrap with a different prefix ('wptests_', defined in wp-tests-config.php)
-         * and change that to the prefix with tables with our testdata as soon as the
-         * bootstrap finishes
-         */
         require_once $this->wp_tests_dir . '/includes/bootstrap.php';
-
-        /** @var \wpdb $wpdb */
-        global $wpdb;
-        $wpdb->set_prefix('wp_');
+        // And switch back to the prefix to be used while runnig the tests.
+        $this->runningPrefix();
     }
 
     /**
@@ -94,9 +88,7 @@ class AcumulusTestsBootstrap
      */
     public function load_acumulus(): void
     {
-        $this->changePrefix();
         require_once $this->plugins_dir . '/acumulus/acumulus.php';
-        $this->resetPrefix();
     }
 
     /**
@@ -104,7 +96,6 @@ class AcumulusTestsBootstrap
      */
     public function load_wc(): void
     {
-        $this->changePrefix();
         define('WC_TAX_ROUNDING_MODE', 'auto');
         define('WC_USE_TRANSACTIONS', false);
         update_option('woocommerce_enable_coupons', 'yes');
@@ -112,7 +103,6 @@ class AcumulusTestsBootstrap
         update_option('woocommerce_onboarding_opt_in', 'yes');
 
         require_once $this->plugins_dir . '/woocommerce/woocommerce.php';
-        $this->resetPrefix();
     }
 
     /**
