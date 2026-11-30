@@ -88,7 +88,7 @@
                     "meta-vatrate-max": 21.018441412482993,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':21.0,'vattype':1}]",
-                    "meta-parent": 5,
+                    "meta-parent": 1,
                     "meta-children-count": 2,
                     "meta-recalculate-old-price": 36.157025,
                     "meta-did-recalculate": true
@@ -102,7 +102,7 @@
                     "meta-sub-type": "ItemLine",
                     "unitpriceinc": 0,
                     "meta-fields-calculated": "['unitpriceinc']",
-                    "meta-parent-index": 5,
+                    "meta-parent-index": 1,
                     "vatamount": 0.0,
                     "meta-completor-strategy-used": "ApplySameVatRate"
                 },
@@ -115,7 +115,7 @@
                     "meta-sub-type": "ItemLine",
                     "unitpriceinc": 0,
                     "meta-fields-calculated": "['unitpriceinc']",
-                    "meta-parent-index": 5,
+                    "meta-parent-index": 1,
                     "vatamount": 0.0,
                     "meta-completor-strategy-used": "ApplySameVatRate"
                 },

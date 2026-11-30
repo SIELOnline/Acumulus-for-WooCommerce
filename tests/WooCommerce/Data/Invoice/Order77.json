@@ -38,7 +38,7 @@
             "line": [
                 {
                     "itemnumber": "woo-hoodie-red",
-                    "product": "Hoodie - Red, No (pa_color: red, Logo: No)",
+                    "product": "Hoodie - Red, No (Color: Red, Logo: No)",
                     "unitprice": 32.97520661157024,
                     "vatrate": 21.0,
                     "quantity": 1.0,
@@ -65,7 +65,7 @@
                 },
                 {
                     "itemnumber": "woo-vneck-tee-red",
-                    "product": "V-Neck T-Shirt - Red (pa_color: red, pa_size: medium)",
+                    "product": "V-Neck T-Shirt - Red (Color: Red, Size: Medium)",
                     "unitprice": 15.702479338842975,
                     "vatrate": 21.0,
                     "quantity": 1.0,
@@ -92,7 +92,7 @@
                 },
                 {
                     "itemnumber": "woo-hoodie-blue-logo",
-                    "product": "Hoodie - Blue, Yes (pa_color: blue, Logo: Yes)",
+                    "product": "Hoodie - Blue, Yes (Color: Blue, Logo: Yes)",
                     "unitprice": 35.33057851239669,
                     "vatrate": 21.0,
                     "quantity": 1.0,

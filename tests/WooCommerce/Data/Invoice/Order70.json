@@ -38,7 +38,7 @@
             "line": [
                 {
                     "itemnumber": "woo-hoodie-red",
-                    "product": "Hoodie - Red, No (pa_color: red, Logo: No)",
+                    "product": "Hoodie - Red, No (Color: Red, Logo: No)",
                     "unitprice": 32.97741,
                     "vatrate": 20.0,
                     "quantity": 1.0,
@@ -59,7 +59,6 @@
                     "meta-vatrate-max": 20.020053439443892,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':20.0,'vattype':6}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 32.97741,
                     "meta-did-recalculate": true,
@@ -67,7 +66,7 @@
                 },
                 {
                     "itemnumber": "woo-vneck-tee-red",
-                    "product": "V-Neck T-Shirt - Red (pa_color: red, pa_size: medium)",
+                    "product": "V-Neck T-Shirt - Red (Color: Red, Size: Medium)",
                     "unitprice": 15.703925833333335,
                     "vatrate": 20.0,
                     "quantity": 1.0,
@@ -88,7 +87,6 @@
                     "meta-vatrate-max": 20.04211762511581,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':20.0,'vattype':6}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 15.703926,
                     "meta-did-recalculate": true,
@@ -96,7 +94,7 @@
                 },
                 {
                     "itemnumber": "woo-hoodie-blue-logo",
-                    "product": "Hoodie - Blue, Yes (pa_color: blue, Logo: Yes)",
+                    "product": "Hoodie - Blue, Yes (Color: Blue, Logo: Yes)",
                     "unitprice": 35.323415833333335,
                     "vatrate": 20.0,
                     "quantity": 1.0,
@@ -117,7 +115,6 @@
                     "meta-vatrate-max": 20.01872081544132,
                     "meta-vatrate-source": "completor-range",
                     "meta-vatrate-range-matches": "[{'vatrate':20.0,'vattype':6}]",
-                    "meta-fields-calculated": "['vatrate']",
                     "meta-children-merged": 2,
                     "meta-recalculate-old-price": 35.323416,
                     "meta-did-recalculate": true,
