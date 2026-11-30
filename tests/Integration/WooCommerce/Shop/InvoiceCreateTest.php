@@ -13,17 +13,17 @@ use Siel\Acumulus\Tests\WooCommerce\TestCase;
 /**
  * InvoiceCreateTest tests the process of creating an {@see Invoice}.
  *
- * @todo: add a test with fee lines.
- * @todo: add a test with margin scheme.
+ * @todo: add tests for:
+ *   - A line with children (composed product).
+ *   - A fee line.
+ *   - Margin scheme.
  */
 class InvoiceCreateTest extends TestCase
 {
     protected static bool $emailAsPdf;
     protected static string $taxBasedOn;
 
-    /**
-     * @before
-     */
+    #[\PHPUnit\Framework\Attributes\Before]
     public function beforeGetConfig(): void
     {
         self::$emailAsPdf = self::getContainer()->getConfig()->get('emailAsPdf');
@@ -32,9 +32,7 @@ class InvoiceCreateTest extends TestCase
         update_option('woocommerce_tax_based_on', 'billing');
     }
 
-    /**
-     * @after
-     */
+    #[\PHPUnit\Framework\Attributes\After]
     public function afterResetConfig(): void
     {
         self::getContainer()->getConfig()->set('emailAsPdf', self::$emailAsPdf ?? true);
@@ -69,8 +67,9 @@ class InvoiceCreateTest extends TestCase
         return [
             'NL consument' => [Source::Order, 61,],
             'NL company' => [Source::Order, 62,],
+            'NL Refund (order 62)' => [Source::CreditNote, 73,],
             '1 fixed amount coupon' => [Source::Order, 67,],
-            'NL Refund' => [Source::CreditNote, 73,],
+            'NL Company, empty attributes' => [Source::Order, 88,],
         ];
     }
 
