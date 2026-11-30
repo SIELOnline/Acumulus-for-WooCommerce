@@ -74,7 +74,7 @@ class Acumulus
 
     // End of the singleton pattern.
 
-    private string $file;
+    private readonly string $file;
     private Container $acumulusContainer;
 
     /**
@@ -105,27 +105,27 @@ class Acumulus
     {
         // activate/deactivate actions: may be undefined in test situations.
         if (function_exists('register_activation_hook')) {
-            register_activation_hook($this->file, [$this, 'activate']);
-            register_deactivation_hook($this->file, [$this, 'deactivate']);
+            register_activation_hook($this->file, $this->activate(...));
+            register_deactivation_hook($this->file, $this->deactivate(...));
         }
 
         // Actions:
         // - Add our forms to the admin menu.
-        add_action('admin_menu', [$this, 'addMenuLinks'], 900);
+        add_action('admin_menu', $this->addMenuLinks(...), 900);
 
         // - Admin notices, meta-boxes, and ajax requests from them.
-        add_action('admin_notices', [$this, 'showAdminNotices']);
+        add_action('admin_notices', $this->showAdminNotices(...));
         // Hook "add_meta_boxes_woocommerce_page_wc-orders" is triggered on the HPOS screen.
-        add_action('add_meta_boxes_woocommerce_page_wc-orders', [$this, 'addShopOrderMetaBox'], 10, 1);
+        add_action('add_meta_boxes_woocommerce_page_wc-orders', $this->addShopOrderMetaBox(...), 10, 1);
         // Hook "add_meta_boxes_shop_order" is triggered on the legacy screen (/wp-admin/edit.php?post_type=shop_order).
-        add_action('add_meta_boxes_shop_order', [$this, 'addShopOrderMetaBox'], 10, 1);
-        add_action('wp_ajax_acumulus_ajax_action', [$this, 'handleAjaxRequest']);
-        add_filter('woocommerce_admin_order_actions', [$this, 'adminOrderActions'], 100, 2);
+        add_action('add_meta_boxes_shop_order', $this->addShopOrderMetaBox(...), 10, 1);
+        add_action('wp_ajax_acumulus_ajax_action', $this->handleAjaxRequest(...));
+        add_filter('woocommerce_admin_order_actions', $this->adminOrderActions(...), 100, 2);
 
         // - WooCommerce order/refund events.
-        add_action('woocommerce_new_order', [$this, 'woocommerceOrderChanged'], 10, 2);
-        add_action('woocommerce_order_status_changed', [$this, 'woocommerceOrderChanged'], 10, 4);
-        add_action('woocommerce_order_refunded', [$this, 'woocommerceOrderRefunded'], 10, 2);
+        add_action('woocommerce_new_order', $this->woocommerceOrderChanged(...), 10, 2);
+        add_action('woocommerce_order_status_changed', $this->woocommerceOrderChanged(...), 10, 4);
+        add_action('woocommerce_order_refunded', $this->woocommerceOrderRefunded(...), 10, 2);
         // - WooCommerce stock events.
         /* These are events based on the sales side. Events on the purchase side - either
          * a manual or automated direct update of the stock - are not handled (for now).
@@ -140,13 +140,13 @@ class Acumulus
          *     called via wc_update_product_stock() but not when called via create() or
          *     update(), so is a lesser option.
          */
-        add_action('woocommerce_reduce_order_item_stock', [$this, 'woocommerceReduceStock'], 10, 3);
-        add_action('woocommerce_restore_order_item_stock', [$this, 'woocommerceIncreaseStock'], 10, 4);
+        add_action('woocommerce_reduce_order_item_stock', $this->woocommerceReduceStock(...), 10, 3);
+        add_action('woocommerce_restore_order_item_stock', $this->woocommerceIncreaseStock(...), 10, 4);
 
         // - Our own invoice-related events.
-        add_filter('acumulus_line_collect_before', [$this, 'acumulusLineCollectBefore'], 10, 2);
-        add_filter('acumulus_line_collect_after', [$this, 'acumulusLineCollectAfter'], 10, 2);
-        add_filter('acumulus_invoice_collect_After', [$this, 'acumulusInvoiceCollectAfter'], 10, 3);
+        add_filter('acumulus_line_collect_before', $this->acumulusLineCollectBefore(...), 10, 2);
+        add_filter('acumulus_line_collect_after', $this->acumulusLineCollectAfter(...), 10, 2);
+        add_filter('acumulus_invoice_collect_After', $this->acumulusInvoiceCollectAfter(...), 10, 3);
 
         // WooCommerce HPOS compatibility. Declare compatibility.
         add_action('before_woocommerce_init', static function () {
@@ -287,7 +287,7 @@ class Acumulus
             $this->t('settings_form_header'),
             'manage_options',
             'acumulus_settings',
-            [$this, 'processSettingsForm']
+            $this->processSettingsForm(...)
         );
         add_submenu_page(
             'options-general.php',
@@ -295,7 +295,7 @@ class Acumulus
             $this->t('mappings_form_header'),
             'manage_options',
             'acumulus_mappings',
-            [$this, 'processMappingsForm']
+            $this->processMappingsForm(...)
         );
         $this->getAcumulusContainer()->getTranslator()->add(new ActivateSupportFormTranslations());
         add_submenu_page(
@@ -304,7 +304,7 @@ class Acumulus
             $this->t('activate_form_header'),
             'manage_options',
             'acumulus_activate',
-            [$this, 'processActivateForm']
+            $this->processActivateForm(...)
         );
         // Do not show the registration form if we have valid account settings. In WP you
         // do so by using another page as the parent.
@@ -317,7 +317,7 @@ class Acumulus
             $this->t('register_form_header'),
             'manage_options',
             'acumulus_register',
-            [$this, 'processRegisterForm']
+            $this->processRegisterForm(...)
         );
         $this->getAcumulusContainer()->getTranslator()->add(new BatchFormTranslations());
         add_submenu_page(
@@ -326,7 +326,7 @@ class Acumulus
             $this->t('batch_form_header'),
             'manage_woocommerce',
             'acumulus_batch',
-            [$this, 'processBatchForm']
+            $this->processBatchForm(...)
         );
     }
 
@@ -454,7 +454,7 @@ class Acumulus
                 add_meta_box(
                     'acumulus-invoice-status-overview',
                     $this->t('invoice_form_title'),
-                    [$this, 'outputInvoiceStatusInfoBox'],
+                    $this->outputInvoiceStatusInfoBox(...),
                     get_current_screen()?->id,
                     'side'
                 );
@@ -758,7 +758,7 @@ class Acumulus
         // we would define "is paid".
         if (in_array($type, ['batch', 'invoice'])) {
             // We use WC_Order::is_paid()
-            add_action('woocommerce_order_is_paid_statuses', [$this, 'woocommerceOrderIsPaidStatuses'], 10, 2);
+            add_action('woocommerce_order_is_paid_statuses', $this->woocommerceOrderIsPaidStatuses(...), 10, 2);
         }
     }
 
@@ -774,7 +774,7 @@ class Acumulus
 
         // Remove our actions that redefine "is paid".
         if (in_array($type, ['batch', 'invoice'])) {
-            remove_action('woocommerce_order_is_paid_statuses', [$this, 'woocommerceOrderIsPaidStatuses']);
+            remove_action('woocommerce_order_is_paid_statuses', $this->woocommerceOrderIsPaidStatuses(...));
         }
     }
 
@@ -1040,9 +1040,9 @@ class Acumulus
         // We use WC_Order::is_paid() to determine the payment status, but the
         // default states as returned by wc_get_is_paid_statuses() are not as we
         // define "is paid".
-        add_action('woocommerce_order_is_paid_statuses', [$this, 'woocommerceOrderIsPaidStatuses'], 10, 2);
+        add_action('woocommerce_order_is_paid_statuses', $this->woocommerceOrderIsPaidStatuses(...), 10, 2);
         $this->sourceStatusChange(Source::Order, $order instanceof WC_Order ? $order : $orderId);
-        remove_action('woocommerce_order_is_paid_statuses', [$this, 'woocommerceOrderIsPaidStatuses']);
+        remove_action('woocommerce_order_is_paid_statuses', $this->woocommerceOrderIsPaidStatuses(...));
     }
 
     /**

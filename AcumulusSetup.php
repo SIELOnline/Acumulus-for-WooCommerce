@@ -16,17 +16,13 @@ class AcumulusSetup
     /** @var array */
     private array $messages = [];
 
-    /** @var \Siel\Acumulus\Helpers\Container */
-    private Container $container;
-
     /**
      * AcumulusSetup constructor.
      *
      * @param \Siel\Acumulus\Helpers\Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->container = $container;
     }
 
     /**
@@ -119,7 +115,7 @@ class AcumulusSetup
         }
 
         if (count($this->messages) > 0) {
-            add_action('admin_notices', [$this, 'adminNotice']);
+            add_action('admin_notices', $this->adminNotice(...));
         }
 
         return count($this->messages) === 0 || (count($this->messages) === 1 && str_contains(array_key_first($this->messages), 'warning'));
