@@ -13,14 +13,9 @@ use const Siel\Acumulus\Version;
  */
 class AcumulusSetup
 {
-    /** @var array */
+    /** @var string[] */
     private array $messages = [];
 
-    /**
-     * AcumulusSetup constructor.
-     *
-     * @param \Siel\Acumulus\Helpers\Container $container
-     */
     public function __construct(private readonly Container $container)
     {
     }
@@ -136,12 +131,6 @@ class AcumulusSetup
 
     /**
      * Renders a notice.
-     *
-     * @param string $message
-     * @param string $type
-     *
-     * @return string
-     *   The rendered notice.
      */
     protected function renderNotice(string $message, string $type): string
     {

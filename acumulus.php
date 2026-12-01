@@ -477,7 +477,7 @@ class Acumulus
     /**
      * Callback that renders the contents of the Acumulus invoice info box.
      *
-     * @\param WP_Post $shopOrderPost
+     * param WP_Post $shopOrderPost
      *   The post for the current order.
      *
      * @throws \Throwable
@@ -490,8 +490,10 @@ class Acumulus
     /**
      * Callback that renders the Acumulus actions on the order list page.
      *
-     * @param array $actions
-     * @param \WC_Order $order
+     * @param array[] $actions
+     *   A keyed array with "actions" as values and the keys being the action names.
+     *   An action is a keyed array describing the properties of an action: 'url', 'name',
+     *   'action', and 'title'.
      *
      * @return array
      *   The $actions array with the (enabled) Acumulus actions added to it.
@@ -568,10 +570,6 @@ class Acumulus
 
     /**
      * Getter for the form object.
-     *
-     * @param string $type
-     *
-     * @return \Siel\Acumulus\Helpers\Form
      */
     private function getForm(string $type): Form
     {
@@ -892,10 +890,6 @@ class Acumulus
 
     /**
      * Action method that renders any notices coming from the form(s).
-     *
-     * @param \Siel\Acumulus\Helpers\Form|null $form
-     *
-     * @return string
      */
     private function showNotices(?Form $form): string
     {
@@ -915,11 +909,6 @@ class Acumulus
 
     /**
      * Converts a Severity constant into a WP notice class.
-     *
-     * @param int $severity
-     *
-     * @return string
-     *
      */
     private function SeverityToNoticeClass(int $severity): string
     {
@@ -935,19 +924,18 @@ class Acumulus
     /**
      * Renders a notice.
      *
-     * @param string $message
      * @param string $type
-     *   The type of notice. This is used to construct CSS classes to distinguish the
+     *   The type of the notice. This is used to construct CSS classes to distinguish the
      *   different types of messages: 'error', 'warning', 'info', etc.
      * @param string $id
-     *   An optional id to use for the outer tag OR the name (id) of the field the
-     *   form error message is meant for.
+     *   An optional id to use for the outer tag OR the name (id) of the field the form
+     *   error message is meant for.
      * @param array $extraAttributes
-     *   Optional attributes, including additional CSS classes, to add to the
-     *   surrounding div.
+     *   Optional attributes, including additional CSS classes, to add to the surrounding
+     *   div.
      * @param bool $isHtml
-     *   Indicates whether $message is HTML or plain text. Plain text will be
-     *   embedded in a <p>.
+     *   Indicates whether $message is HTML or plain text. Plain text will be embedded in
+     *   a <p>.
      *
      * @return string
      *   The rendered notice.
@@ -1018,12 +1006,13 @@ class Acumulus
      * an order changes.
      *
      * @param int $orderId
-     * - For 'woocommerce_new_order'
-     *   param 2: WC[_Abstract]_Order $order
-     * - For 'woocommerce_order_status_changed'
-     *   param 2: int $fromStatus
-     *   param 3: int $toStatus
-     *   param 4: WC[_Abstract]_Order $order
+     *
+     * For 'woocommerce_new_order'
+     *   - param 2: WC[_Abstract]_Order $order
+     * For 'woocommerce_order_status_changed'
+     *   - param 2: int $fromStatus
+     *   - param 3: int $toStatus
+     *   - param 4: WC[_Abstract]_Order $order
      *
      * @throws \Throwable
      */
@@ -1048,9 +1037,6 @@ class Acumulus
     /**
      * Filter function that gets called when the status of an order changes.
      *
-     * @param int $orderId
-     * @param int $refundId
-     *
      * @throws \Throwable
      */
     public function woocommerceOrderRefunded(/** @noinspection PhpUnusedParameterInspection */ int $orderId, int $refundId): void
@@ -1065,8 +1051,6 @@ class Acumulus
      * @param object|int|array $invoiceSourceOrId
      *   The invoice source itself or its id to create a
      *   \Siel\Acumulus\Invoice\Source instance for.
-     *
-     * @return void
      *
      * @throws \Throwable
      */
@@ -1098,10 +1082,10 @@ class Acumulus
      * created in Acumulus, and thus the invoice for the original order remains
      * "paid".)
      *
-     * @param array $statuses
+     * @param string[] $statuses
      * param WC_Order $order
      *
-     * @return array
+     * @return string[]
      */
     public function woocommerceOrderIsPaidStatuses(array $statuses/*, WC_Order $order*/): array
     {
@@ -1210,7 +1194,7 @@ class Acumulus
      *
      * See that event for more details.
      *
-     * @noinspection PhpUnusedParameterInspection $localResult not used for now
+     * @noinspection PhpUnusedParameterInspection $localResult not used for now.
      */
     public function acumulusInvoiceCollectAfter(Invoice $invoice, Source $invoiceSource, InvoiceSendResult $localResult): void
     {
@@ -1264,8 +1248,6 @@ class Acumulus
 
     /**
      * Forwards the call to an instance of the setup class.
-     *
-     * @return bool
      */
     public function deactivate(): bool
     {
@@ -1275,8 +1257,6 @@ class Acumulus
 
     /**
      * Forwards the call to an instance of the setup class.
-     *
-     * @return bool
      */
     public static function uninstall(): bool
     {
