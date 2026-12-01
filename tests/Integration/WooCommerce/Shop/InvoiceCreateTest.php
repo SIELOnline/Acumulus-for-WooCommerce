@@ -81,6 +81,7 @@ class InvoiceCreateTest extends TestCase
             'NL Refund (order 62)' => [Source::CreditNote, 73,],
             '1 fixed amount coupon' => [Source::Order, 67,],
             'NL Company, empty attributes on own line' => [Source::Order, 88,],
+            'refund with empty attributes on own line' => [Source::CreditNote, 91,],
         ];
     }
 

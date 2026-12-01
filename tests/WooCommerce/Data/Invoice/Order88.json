@@ -35,9 +35,10 @@
             "issuedate": "2026-11-30",
             "costcenter": 56074,
             "accountnumber": 147659,
-            "paymentstatus": 1,
+            "paymentstatus": 2,
+            "paymentdate": "2026-12-01",
             "description": "Bestelling 88",
-            "template": 39851,
+            "template": 52884,
             "line": [
                 {
                     "itemnumber": "woo-sunglasses",
@@ -170,7 +171,7 @@
             "meta-source-id": 88,
             "meta-source-reference": 88,
             "meta-source-date": "2026-11-30",
-            "meta-source-status": "on-hold",
+            "meta-source-status": "completed",
             "meta-payment-method": "bacs",
             "meta-shop-invoice-id": null,
             "meta-shop-invoice-reference": null,
